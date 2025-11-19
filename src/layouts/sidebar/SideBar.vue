@@ -1,58 +1,58 @@
 <template>
-    <div class="sidebar">
+    <div class="sidebar" :class="{ collapsed: isCollapsed, expended: isExpended }">
         <div class="sidebar__btn " tabindex="0">
             <div class="sidebar__icon-recruiment sidebar__icon--focus"></div>
-            <span>Tin tuyển dụng</span>
+            <span class="sidebar__label">Tin tuyển dụng</span>
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-candidate sidebar__icon--focus"></div>
-            <div class="sidebar__text"><span>Ứng viên</span></div>
+            <div class="sidebar__text"><span class="sidebar__label">Ứng viên</span></div>
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-calendar sidebar__icon--focus"></div>
-            <div class="sidebar__text"> <span>Lịch</span></div>
+            <div class="sidebar__text"> <span class="sidebar__label">Lịch</span></div>
 
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-talent sidebar__icon--focus"></div>
-            <div class="sidebar__text"> <span>Kho tiềm năng</span></div>
+            <div class="sidebar__text"> <span class="sidebar__label">Kho tiềm năng</span></div>
 
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-recruiment-campaign sidebar__icon--focus"></div>
-            <div class="sidebar__text"> <span>Chiến dịch tuyển dụng</span></div>
+            <div class="sidebar__text"> <span class="sidebar__label">Chiến dịch tuyển dụng</span></div>
 
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-task sidebar__icon--focus"></div>
-            <div class="sidebar__text"> <span>Công việc</span></div>
+            <div class="sidebar__text"> <span class="sidebar__label">Công việc</span></div>
 
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-marketing sidebar__icon--focus"></div>
-            <span>aiMarketing</span>
+            <span class="sidebar__label">aiMarketing</span>
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-chat sidebar__icon--focus"></div>
-            <span>Trao đổi với ứng viên</span>
+            <span class="sidebar__label">Trao đổi với ứng viên</span>
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-report sidebar__icon--focus"></div>
-            <span>Báo cáo</span>
+            <span class="sidebar__label">Báo cáo</span>
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-setting sidebar__icon--focus"></div>
-            <span>Thiết lập</span>
+            <span class="sidebar__label">Thiết lập</span>
         </div>
         <div class="sidebar__btn" tabindex="0">
             <div class="sidebar__icon-other sidebar__icon--focus"></div>
-            <span>Khác</span>
+            <span class="sidebar__label">Khác</span>
         </div>
 
         <div class="sidebar__btn sidebar__btn--bg ">
-            <button>
+            <button @click="handle">
                 <div class="sidebar__icon-left "></div>
-                <span>Thu gọn</span>
+                <span class="sidebar__label">Thu gọn</span>
             </button>
         </div>
     </div>
@@ -60,7 +60,32 @@
 
 <script>
 export default {
+    data() {
+        return {
+            isCollapsed: false,
+            isThuGon: false
+        };
+    },
+    mounted() {
+        // Load trạng thái từ localStorage khi trang reload
+        const saved = localStorage.getItem('sidebarCollapsed');
+        if (saved !== null) {
+            this.isCollapsed = JSON.parse(saved);
+        }
+    },
 
+    watch: {
+        // Khi thay đổi isCollapsed, tự động lưu vào localStorage
+        isCollapsed(newValue) {
+            localStorage.setItem('sidebarCollapsed', JSON.stringify(newValue));
+        }
+    },
+    methods: {
+        handle() {
+            this.isCollapsed = !this.isCollapsed;
+            this.isExpended = !this.isExpended;
+        }
+    }
 }
 </script>
 
@@ -74,6 +99,14 @@ export default {
     padding: 15px;
 
 
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+
+.sidebar.collapsed .sidebar__label {
+    display: none;
 }
 
 .sidebar__btn {
