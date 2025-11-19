@@ -1,0 +1,12 @@
+:root {
+  --primary-color:#2563eb;
+ --bg-color-sidebar: #111827;
+  --bg-input-color: #f2f2f2;;
+  --border-color: #9CA3AF;
+  --hover-bg:  #263141 ;
+  --menu-bg:#ffffff;
+  --bg-color: white;
+  --icon-hover-color:#e0e0e0;
+  --icon-color-defautl: #C5CCD5;
+  --text-color-sidebar:#C5CCD5;
+}

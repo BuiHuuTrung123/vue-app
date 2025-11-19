@@ -1,0 +1,13 @@
+input:focus{
+  outline: none;
+}
+
+input{
+    border-radius: 3px;
+    border: none;
+    background: none;
+}
+ button {
+    background: none;
+    border: none;
+}
